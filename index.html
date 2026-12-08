@@ -1,0 +1,283 @@
+<!DOCTYPE html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body data-lang="it">
+<title>Lumen Advisors</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap">
+<style>
+:root{--verde:#0A2E22;--smeraldo:#0F6E56;--oro:#C9A84C;--panna:#F7F4EF;--panna-mid:#EDE9E1;--ink:#1A1A18;--muted:#6B6860;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--verde);font-family:'Inter',system-ui,sans-serif;font-weight:300;-webkit-font-smoothing:antialiased}
+#front{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--verde);z-index:10;transition:opacity 0.8s ease,visibility 0.8s;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px));padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#front.hidden{opacity:0;visibility:hidden}
+#front canvas{position:absolute;inset:0;pointer-events:none}
+#front::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 75% 75% at 50% 50%,transparent 30%,rgba(0,0,0,0.42) 100%);pointer-events:none}
+.front-stage{position:relative;z-index:1;text-align:center;display:flex;flex-direction:column;align-items:center}
+.f-lumen{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:clamp(72px,18vw,130px);letter-spacing:0.22em;margin-right:-0.22em;text-transform:uppercase;color:var(--panna);line-height:1;animation:fadeUp 1.8s cubic-bezier(0.16,1,0.3,1) 0.3s both}
+.f-advisors{font-family:'Inter',sans-serif;font-weight:300;font-size:clamp(10px,2.2vw,16px);letter-spacing:0.55em;margin-right:-0.55em;text-transform:uppercase;color:var(--oro);margin-top:6px;animation:fadeUp 1.8s cubic-bezier(0.16,1,0.3,1) 0.55s both}
+.f-divider{width:32px;height:1px;background:linear-gradient(90deg,transparent,var(--oro),transparent);margin:36px 0 32px;animation:fadeIn 1.4s ease 1s both}
+.f-enter{font-family:'Inter',sans-serif;font-weight:300;font-size:11px;letter-spacing:0.38em;text-transform:uppercase;color:rgba(201,168,76,0.55);cursor:pointer;background:none;border:none;padding:10px 0;transition:color 0.3s,letter-spacing 0.4s;animation:fadeIn 1.4s ease 1.4s both}
+.f-enter:hover{color:var(--oro);letter-spacing:0.48em}
+#inner{display:none;min-height:100%;background:var(--panna);color:var(--ink)}
+#inner.visible{display:block}
+.lang-bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:100;background:var(--verde);display:flex;align-items:center;justify-content:space-between;padding-block:16px;padding-left:max(40px,env(safe-area-inset-left,0px));padding-right:max(40px,env(safe-area-inset-right,0px))}
+body::before{content:'';position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--verde);z-index:101;display:none}
+#inner.visible~*.lang-bar,body:has(#inner.visible)::before{display:block}
+.nav-brand{display:flex;flex-direction:column;line-height:1;text-decoration:none}
+.nav-brand .w-l{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:20px;letter-spacing:0.18em;text-transform:uppercase;color:var(--panna)}
+.nav-brand .w-a{font-size:8px;letter-spacing:0.5em;text-transform:uppercase;color:var(--oro);margin-top:3px;font-weight:300}
+.nav-right{display:flex;align-items:center;gap:32px}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{font-size:10px;font-weight:300;letter-spacing:0.2em;text-transform:uppercase;color:rgba(247,244,239,0.6);text-decoration:none;transition:color 0.2s}
+.nav-links a:hover{color:var(--oro)}
+.lang-toggle{display:flex;gap:2px}
+.lang-btn{background:none;border:none;cursor:pointer;font-family:'Inter',sans-serif;font-weight:300;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;padding:4px 8px;color:rgba(247,244,239,0.4);transition:color 0.2s;border-bottom:1px solid transparent}
+.lang-btn.active{color:var(--oro);border-bottom-color:var(--oro)}
+.inner-content{padding-top:60px}
+.isection{padding-left:max(48px,env(safe-area-inset-left,0px));padding-right:max(48px,env(safe-area-inset-right,0px));padding-block:88px}
+.sec-eyebrow{font-size:9px;font-weight:400;letter-spacing:0.32em;text-transform:uppercase;color:var(--oro);margin-bottom:32px;display:flex;align-items:center;gap:12px}
+.sec-eyebrow::before{content:'';display:block;width:20px;height:1px;background:var(--oro);opacity:0.5}
+#mission{background:var(--verde)}
+.mission-text{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:clamp(22px,3.5vw,36px);line-height:1.5;color:var(--panna);max-width:760px;text-wrap:balance}
+.mission-text em{font-style:italic;color:rgba(247,244,239,0.65)}
+[data-ita],[data-eng]{transition:opacity 0.3s}
+body[data-lang="en"] [data-ita]{display:none}
+body[data-lang="it"] [data-eng]{display:none}
+#chi-siamo{background:var(--panna);border-top:1px solid var(--panna-mid)}
+.partners-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.partner-card{background:var(--verde);padding:48px 44px 44px}
+.partner-name{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:26px;color:var(--panna);margin-bottom:4px}
+.partner-role{font-size:9px;font-weight:300;letter-spacing:0.28em;text-transform:uppercase;color:var(--oro);margin-bottom:24px}
+.partner-rule{width:22px;height:1px;background:var(--oro);opacity:0.4;margin-bottom:20px}
+.partner-bio{font-size:13px;font-weight:300;line-height:1.85;color:rgba(247,244,239,0.65)}
+.partner-bio strong{color:rgba(247,244,239,0.88);font-weight:400}
+#ricerca{background:var(--panna-mid);border-top:1px solid rgba(10,46,34,0.07)}
+.research-card{max-width:740px;background:var(--panna);border:1px solid rgba(10,46,34,0.09);border-left:3px solid var(--oro);padding:48px 48px 40px}
+.res-series{font-size:9px;font-weight:400;letter-spacing:0.32em;text-transform:uppercase;color:var(--smeraldo);margin-bottom:6px}
+.res-num{font-size:9px;font-weight:300;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
+.res-title{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:clamp(24px,3.2vw,34px);color:var(--ink);line-height:1.2;text-wrap:balance;margin-bottom:10px}
+.res-sub{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:300;font-size:17px;color:var(--muted);margin-bottom:36px;line-height:1.45}
+.res-body{font-size:14px;font-weight:300;line-height:1.9;color:#3A3832}
+.res-body p{margin-bottom:16px}
+.res-body p:last-child{margin-bottom:0}
+.res-body em{font-style:italic}
+.res-author{margin-top:36px;padding-top:24px;border-top:1px solid rgba(10,46,34,0.07);font-size:12px;font-weight:300;color:var(--muted);display:flex;flex-direction:column;gap:2px}
+.res-author strong{font-weight:400;color:var(--ink);font-size:13px}
+.res-meta{display:flex;align-items:center;gap:16px;margin-top:20px;flex-wrap:wrap}
+.res-date{font-size:11px;font-weight:300;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted)}
+.res-tag{font-size:9px;font-weight:400;letter-spacing:0.22em;text-transform:uppercase;color:var(--smeraldo);border:1px solid rgba(15,110,86,0.28);padding:3px 10px;border-radius:2px}
+.res-disclaimer{margin-top:20px;font-size:10px;font-weight:300;font-style:italic;color:rgba(10,46,34,0.35);line-height:1.6}
+.res-download{margin-top:20px}
+.dl-btn{display:inline-flex;align-items:center;gap:8px;font-family:'Inter',sans-serif;font-weight:300;font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--smeraldo);border:1px solid rgba(15,110,86,0.35);background:none;padding:8px 16px;cursor:pointer;border-radius:2px;transition:background 0.2s,border-color 0.2s}
+.dl-btn:hover{background:rgba(15,110,86,0.07);border-color:var(--smeraldo)}
+#contatti{background:var(--verde)}
+#contatti .sec-eyebrow{color:var(--oro)}
+#contatti .sec-eyebrow::before{background:var(--oro)}
+.contatti-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.contatti-claim{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-style:italic;font-size:clamp(20px,3vw,30px);color:var(--panna);line-height:1.5;text-wrap:balance}
+.contacts-list{display:flex;flex-direction:column;gap:28px}
+.c-row{display:flex;flex-direction:column;gap:4px}
+.c-label{font-size:9px;font-weight:400;letter-spacing:0.3em;text-transform:uppercase;color:rgba(201,168,76,0.45)}
+.c-val{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:19px;color:var(--panna);display:flex;align-items:center;gap:10px}
+.copy-btn{background:none;border:none;cursor:pointer;color:rgba(201,168,76,0.35);padding:2px 4px;font-size:11px;transition:color 0.2s}
+.copy-btn:hover{color:var(--oro)}
+.c-addr{font-size:13px;font-weight:300;color:rgba(247,244,239,0.45);line-height:1.65}
+.site-footer{background:var(--verde);border-top:1px solid rgba(247,244,239,0.06);padding-left:max(48px,env(safe-area-inset-left,0px));padding-right:max(48px,env(safe-area-inset-right,0px));padding-top:24px;padding-bottom:max(28px,env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:center}
+.ft-copy{font-size:11px;font-weight:300;color:rgba(247,244,239,0.28);letter-spacing:0.06em}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@media(max-width:700px){.nav-links{display:none}.partners-grid{grid-template-columns:1fr}.research-card{padding:32px 24px}.contatti-grid{grid-template-columns:1fr;gap:44px}.isection{padding-block:60px}.lang-bar{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}}
+@media(prefers-reduced-motion:reduce){.f-lumen,.f-advisors,.f-divider,.f-enter{animation:none}}
+</style>
+
+<div id="front">
+  <canvas id="particles"></canvas>
+  <div class="front-stage">
+    <span class="f-lumen">Lumen</span>
+    <span class="f-advisors">Advisors</span>
+    <div class="f-divider"></div>
+    <button class="f-enter" id="enterBtn">Enter</button>
+  </div>
+</div>
+
+<div id="inner">
+  <nav class="lang-bar">
+    <a href="#" class="nav-brand" onclick="goFront(event)">
+      <span class="w-l">Lumen</span><span class="w-a">Advisors</span>
+    </a>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="#mission">Mission</a></li>
+        <li><a href="#chi-siamo" data-ita>Chi siamo</a><a href="#chi-siamo" data-eng>About us</a></li>
+        <li><a href="#ricerca" data-ita>Ricerca</a><a href="#ricerca" data-eng>Research</a></li>
+        <li><a href="#contatti" data-ita>Contatti</a><a href="#contatti" data-eng>Contacts</a></li>
+      </ul>
+      <div class="lang-toggle">
+        <button class="lang-btn active" data-l="it">IT</button>
+        <button class="lang-btn" data-l="en">EN</button>
+      </div>
+    </div>
+  </nav>
+  <div class="inner-content">
+
+    <section id="mission" class="isection">
+      <div class="sec-eyebrow">Mission</div>
+      <p class="mission-text" data-ita>La nostra missione è mettere competenze locali ed esperienze internazionali al servizio delle imprese e degli imprenditori, accompagnandoli nelle scelte strategiche, nei percorsi di crescita e nelle fasi di trasformazione, con <em>indipendenza, integrità</em> e una visione di lungo periodo.</p>
+      <p class="mission-text" data-eng>Our mission is to bring local knowledge and international expertise and perspectives to entrepreneurs and businesses, supporting them in their strategic decisions, growth ambitions and business transformations, with <em>independence, integrity</em> and a long-term vision.</p>
+    </section>
+
+    <section id="chi-siamo" class="isection">
+      <div class="sec-eyebrow" data-ita>Chi siamo</div>
+      <div class="sec-eyebrow" data-eng>About us</div>
+      <div class="partners-grid">
+        <div class="partner-card">
+          <div class="partner-name">Marco Tullio Valiante</div>
+          <div class="partner-role">Founding Partner</div>
+          <div class="partner-rule"></div>
+          <div class="partner-bio" data-ita>Marco Tullio ha maturato oltre 30 anni di esperienza nei servizi finanziari e nella consulenza, tra Milano e Zurigo, prevalentemente in <strong>UBS</strong>, dove ha ricoperto ruoli di vertice con responsabilità europee e globali, oltre che in <strong>Mercer, Merrill Lynch</strong> e <strong>KPMG</strong>. Coniuga visione strategica, competenze finanziarie ed esperienza manageriale internazionale al servizio di imprenditori, imprese e investitori.</div>
+          <div class="partner-bio" data-eng>Marco Tullio has over 30 years of experience in financial services and advisory, gained in Milan and Zurich, most notably at <strong>UBS</strong>, where he held senior executive positions with European and global responsibilities, as well as at <strong>Mercer, Merrill Lynch</strong> and <strong>KPMG</strong>. He combines strategic vision, financial expertise and international management experience to support entrepreneurs, businesses and investors.</div>
+        </div>
+        <div class="partner-card">
+          <div class="partner-name">Giovanni Guzzo</div>
+          <div class="partner-role">Founding Partner</div>
+          <div class="partner-rule"></div>
+          <div class="partner-bio" data-ita>Giovanni è Dottore Commercialista e Revisore Legale con oltre 25 anni di esperienza professionale in materia contabile, fiscale, di governance e controllo societario, maturata anche attraverso <strong>incarichi di revisione e incarichi giudiziari</strong>. Coniuga competenze tecniche, esperienza professionale e una profonda conoscenza del tessuto imprenditoriale locale al servizio di imprenditori e imprese.</div>
+          <div class="partner-bio" data-eng>Giovanni is a <strong>Chartered Accountant and Statutory Auditor</strong> with over 25 years of professional experience in accounting, taxation, corporate governance and auditing, including statutory and court-appointed roles. He combines technical expertise, extensive professional experience and a deep understanding of the local business environment to support entrepreneurs and businesses.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ricerca" class="isection">
+      <div class="sec-eyebrow" data-ita>Ricerca &amp; Analisi</div>
+      <div class="sec-eyebrow" data-eng>Research &amp; Analysis</div>
+      <div class="research-card">
+        <div data-ita>
+          <div class="res-series">Corsi e Ricorsi · Storia e Finanza</div>
+          <div class="res-num">Research Note · N. 01 / 2026 · 26 novembre 2026</div>
+          <div class="res-title">UBS e la tentazione di Costantino</div>
+          <div class="res-sub">Quando il futuro di un’istituzione si allontana dal suo luogo d’origine</div>
+          <div class="res-body">
+            <p>Leggendo il dibattito sulla possibilità che UBS lasci un giorno la Svizzera, il pensiero è andato a un personaggio insolito per un commento finanziario: l’imperatore Costantino.</p>
+            <p>Nel 330 d.C. Costantino inaugurò Costantinopoli sul sito dell’antica Bisanzio. Roma conservava la propria storia, il Senato e l’immensa autorità del suo nome. Eppure, l’imperatore stabilì la capitale sul Bosforo, più vicino alle ricche province orientali, alle grandi vie commerciali e alle frontiere che richiedevano la sua attenzione.</p>
+            <p>Per chi si interessa di finanza e di storia, il parallelo è difficile da ignorare.</p>
+            <p>Le istituzioni assorbono l’identità dei luoghi che le generano. Le origini diventano parte della loro autorevolezza. Roma diede a un impero il nome e la coscienza di sé; la Svizzera ha contribuito a dare a UBS reputazione, cultura e buona parte del suo richiamo internazionale. Con il tempo, però, la geografia delle attività può estendersi molto oltre quella delle origini.</p>
+            <p>Prima o poi sorge una domanda: dove dovrebbe trovarsi il centro?</p>
+            <p>La disputa sui requisiti patrimoniali svizzeri rende la questione attuale per UBS. Sotto l’argomento regolamentare affiora una tensione più antica: quella fra un’istituzione dall’orizzonte globale e una patria con priorità, tradizioni politiche e aspettative proprie.</p>
+            <p>Costantino avrebbe riconosciuto qualcosa di quella tensione, pur godendo del considerevole vantaggio di essere imperatore. Una nuova capitale offriva lo spazio per organizzare il potere intorno alla propria corte, a una certa distanza dall’aristocrazia romana e dalle gerarchie ereditate. Costantinopoli gli permetteva di dare al governo una sede adatta alle proprie ambizioni.</p>
+            <p>C’era poi l’attrazione della vicinanza. Il Mediterraneo orientale ospitava città ricche, estese reti commerciali e ingenti risorse fiscali. Dal Bosforo, la corte era più vicina a molto di ciò che sosteneva l’Impero e impegnava i suoi governanti. Roma rimaneva centrale nel suo immaginario, mentre le esigenze concrete del governo indicavano sempre più altre direzioni.</p>
+            <p>L’idea di una UBS che guarda all’America, o forse all’Asia, suscita una suggestione simile. Sono luoghi nei quali un’istituzione finanziaria globale può vedere opportunità, clienti ed energie commerciali capaci di attrarla. Un contrasto in patria può rendere più pressante una domanda già implicita nell’espansione internazionale: il luogo dal quale governiamo deve restare quello dal quale siamo partiti?</p>
+            <p>Forse l’aspetto più intrigante dell’analogia riguarda l’identità. Costantinopoli era chiamata Nuova Roma. I suoi abitanti continuarono a considerarsi romani per secoli dopo la scomparsa del potere imperiale in Occidente. Quello che chiamiamo comunemente Impero bizantino si riconosceva come Impero Romano. Il nome aveva viaggiato; con esso, la rivendicazione della continuità.</p>
+            <p>Un’istituzione potrebbe restare riconoscibilmente svizzera dirigendo i propri affari da altrove? La banca offre meno occasioni di cerimoniale imperiale, ma l’interrogativo è familiare. Quanto dell’identità appartiene a un luogo, e quanto risiede nelle consuetudini, nelle istituzioni, nella memoria e nella reputazione?</p>
+            <p>C’è poi la straordinaria durata di quella storia. Appena 146 anni separano l’inaugurazione di Costantinopoli nel 330 dalla fine convenzionale dell’Impero Romano d’Occidente nel 476. Costantinopoli cadde nel 1453, oltre undici secoli dopo la fondazione di Costantino. In mezzo ci furono trasformazioni profonde, territori perduti, riconquiste e persino la conquista crociata della città nel 1204. Attraverso tutto questo, la tradizione imperiale romana sopravvisse.</p>
+            <p>Non occorre attribuire a UBS il peso di quell’esito storico. Il piacere sta nell’eco: un’istituzione profondamente identificata con la propria patria che contempla un futuro il cui centro potrebbe trovarsi altrove.</p>
+            <p>Forse alcuni senatori romani si rassicuravano pensando che Costantino non avrebbe mai davvero trasferito a Bisanzio il centro del potere imperiale. Roma era pur sempre Roma. Come poteva un imperatore voltare le spalle alla città che aveva reso possibile il suo impero?</p>
+            <p>Possiamo soltanto immaginare le loro conversazioni. Ciò che seguì appartiene alla Storia. La Nuova Roma di Costantino custodì la tradizione imperiale per oltre un millennio, molto dopo la deposizione dell’ultimo imperatore d’Occidente. Su quell’arco di tempo straordinario, la Storia sembra avergli dato ragione.</p>
+            <p><em>Forse i vecchi senatori avevano riposto troppa fiducia nella permanenza di un indirizzo.</em></p>
+          </div>
+          <div class="res-author"><strong>Marco Tullio Valiante</strong>marcotullio.valiante@lumenadvisors.it</div>
+          <div class="res-meta">
+            <span class="res-date">Novembre 2026</span>
+            <span class="res-tag">Storia &amp; Finanza</span>
+            <span class="res-tag">Banche</span>
+          </div>
+          <div class="res-disclaimer">Documento informativo — non costituisce parere professionale.</div>
+          <div class="res-download">
+            <button class="dl-btn" onclick="dlPdf('it')">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v7M3.5 5.5L6 8l2.5-2.5M2 10h8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Scarica PDF
+            </button>
+          </div>
+        </div>
+        <div data-eng>
+          <div class="res-series">Corsi e Ricorsi · History &amp; Finance</div>
+          <div class="res-num">Research Note · N. 01 / 2026 · 26 November 2026</div>
+          <div class="res-title">UBS and the Temptation of Constantine</div>
+          <div class="res-sub">When an institution’s future draws it away from its birthplace</div>
+          <div class="res-body">
+            <p>Reading the debate over whether UBS might one day leave Switzerland, my thoughts wandered to an unlikely figure in financial commentary: Emperor Constantine.</p>
+            <p>In AD 330, Constantine inaugurated Constantinople on the site of ancient Byzantium. Rome retained its history, its Senate and the immense authority of its name. Yet the emperor established his capital on the Bosporus, closer to the wealthy eastern provinces, the great commercial routes and the frontiers that demanded his attention.</p>
+            <p>For someone interested in both finance and history, the parallel is hard to resist.</p>
+            <p>Institutions acquire the identity of the places that produce them. Their origins become part of their authority. Rome gave an empire its name and its understanding of itself; Switzerland helped give UBS its reputation, its culture and much of its international appeal. Over time, however, the geography of an institution’s activities can stretch far beyond the geography of its origins.</p>
+            <p>Eventually, the question arises: where should its center be?</p>
+            <p>The dispute over Swiss capital requirements gives that question an immediate relevance for UBS. Beneath the regulatory argument lies an older tension between an institution with a global horizon and a homeland with its own priorities, political traditions and expectations.</p>
+            <p>Constantine would have recognised something of that tension, although he enjoyed the considerable advantage of being emperor. A new capital offered room to organise power around his own court, at some distance from Rome’s established aristocracy and inherited hierarchies. Constantinople allowed him to give the machinery of government a setting suited to his ambitions.</p>
+            <p>There was also the attraction of proximity. The eastern Mediterranean contained rich cities, extensive trading networks and substantial fiscal resources. From the Bosporus, the imperial court stood closer to much of what sustained the empire and occupied its rulers. Rome remained central to its imagination, while the practical demands of government increasingly pointed elsewhere.</p>
+            <p>The thought of UBS looking towards America, or perhaps Asia, carries a similar resonance. These are places where a global financial institution may see opportunities, clients and commercial energy drawing its attention. A disagreement at home can sharpen a question already implicit in its international expansion: should the place from which we govern remain the place from which we began?</p>
+            <p>Perhaps the most intriguing part of the analogy concerns identity. Constantinople was called New Rome. Its inhabitants continued to regard themselves as Romans for centuries after imperial rule had disappeared in the West. What we commonly call the Byzantine Empire understood itself as the Roman Empire. The name travelled; so did the claim to continuity.</p>
+            <p>Could an institution remain recognizably Swiss while directing its affairs from somewhere else? Banking offers fewer opportunities for imperial ceremony, but the underlying puzzle is familiar. How much of an identity belongs to a location, and how much resides in habits, institutions, memory and reputation?</p>
+            <p>Then there is the extraordinary timescale. Only 146 years separate the inauguration of Constantinople in 330 from the conventional end of the Western Roman Empire in 476. Constantinople fell in 1453, more than eleven centuries after Constantine’s dedication. Between those dates lay profound transformations, lost territories, recoveries and even the Crusader conquest of the city in 1204. Through them, the Roman imperial tradition endured.</p>
+            <p>There is no need to make UBS carry the weight of that historical outcome. The pleasure lies in the echo: an institution deeply identified with its homeland contemplating a future whose centre might lie beyond it.</p>
+            <p>Perhaps some of Rome’s senators reassured themselves that Constantine would never really move the centre of imperial power to Byzantium. Rome was Rome, after all. How could an emperor turn away from the city that had made his empire possible?</p>
+            <p>We can only imagine their conversations. What followed belongs to History. Constantine’s New Rome sustained the imperial tradition for more than a millennium, long after the last western emperor had been deposed. Across that extraordinary span of time, History would seem to have vindicated his choice.</p>
+            <p><em>Perhaps the old senators placed too much faith in the permanence of an address.</em></p>
+          </div>
+          <div class="res-author"><strong>Marco Tullio Valiante</strong>marcotullio.valiante@lumenadvisors.it</div>
+          <div class="res-meta">
+            <span class="res-date">November 2026</span>
+            <span class="res-tag">History &amp; Finance</span>
+            <span class="res-tag">Banking</span>
+          </div>
+          <div class="res-disclaimer">For information only — not professional advice.</div>
+          <div class="res-download">
+            <button class="dl-btn" onclick="dlPdf('en')">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v7M3.5 5.5L6 8l2.5-2.5M2 10h8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Download PDF
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contatti" class="isection">
+      <div class="sec-eyebrow" data-ita>Contatti</div>
+      <div class="sec-eyebrow" data-eng>Contacts</div>
+      <div class="contatti-grid">
+        <div class="contacts-list">
+          <div class="c-row"><span class="c-label">Email</span><span class="c-val">info@lumenadvisors.it<button class="copy-btn" onclick="cp('info@lumenadvisors.it',this)" title="Copia">⍘</button></span></div>
+          <div class="c-row"><span class="c-label">Marco Tullio Valiante</span><span class="c-val">marcotullio.valiante@lumenadvisors.it<button class="copy-btn" onclick="cp('marcotullio.valiante@lumenadvisors.it',this)" title="Copia">⍘</button></span></div>
+          <div class="c-row"><span class="c-label">Giovanni Guzzo</span><span class="c-val">giovanni.guzzo@lumenadvisors.it<button class="copy-btn" onclick="cp('giovanni.guzzo@lumenadvisors.it',this)" title="Copia">⍘</button></span></div>
+          <div class="c-row">
+            <span class="c-label" data-ita>Sede</span><span class="c-label" data-eng>Office</span>
+            <div class="c-addr">Via Angelo Rubino 254<br>84078 Vallo della Lucania (SA)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer"><span class="ft-copy">© 2026 Lumen Advisors</span></footer>
+  </div>
+</div>
+
+<script>
+(function(){
+  const canvas=document.getElementById('particles'),ctx=canvas.getContext('2d');
+  function resize(){canvas.width=window.innerWidth;canvas.height=window.innerHeight}
+  resize();window.addEventListener('resize',resize);
+  const N=50,pts=Array.from({length:N},()=>({x:Math.random()*window.innerWidth,y:Math.random()*window.innerHeight,r:Math.random()*1.1+0.3,vx:(Math.random()-0.5)*0.16,vy:(Math.random()-0.5)*0.16,a:Math.random()*0.3+0.06,p:Math.random()*Math.PI*2}));
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pts.forEach(p=>{p.p+=0.007;p.x=(p.x+p.vx+canvas.width)%canvas.width;p.y=(p.y+p.vy+canvas.height)%canvas.height;const a=p.a*(0.6+0.4*Math.sin(p.p));ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(201,168,76,${a})`;ctx.fill()});
+    for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<110){ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.strokeStyle=`rgba(15,110,86,${(1-d/110)*0.07})`;ctx.lineWidth=0.5;ctx.stroke()}}
+    requestAnimationFrame(draw)
+  }
+  draw()
+})();
+document.getElementById('enterBtn').addEventListener('click',function(){document.getElementById('front').classList.add('hidden');document.getElementById('inner').classList.add('visible');document.body.style.background='#F7F4EF';setTimeout(()=>{document.getElementById('front').style.display='none'},850)});
+function goFront(e){e.preventDefault();const f=document.getElementById('front');f.style.display='';requestAnimationFrame(()=>f.classList.remove('hidden'));document.body.style.background='#0A2E22'}
+document.querySelectorAll('.lang-btn').forEach(b=>b.addEventListener('click',function(){document.querySelectorAll('.lang-btn').forEach(x=>x.classList.remove('active'));this.classList.add('active');document.body.dataset.lang=this.dataset.l}));
+function cp(text,btn){const orig=btn.textContent;navigator.clipboard.writeText(text).then(()=>{btn.textContent='\u2713';setTimeout(()=>btn.textContent=orig,1800)}).catch(()=>{const el=Object.assign(document.createElement('textarea'),{value:text});document.body.appendChild(el);el.select();document.execCommand('copy');document.body.removeChild(el);btn.textContent='\u2713';setTimeout(()=>btn.textContent=orig,1800)})}
+
+// PDF download via downloads capability — PDFs served as relative files
+const PDF_FILES = {
+  it: { path: 'pdf/costantino.pdf', name: 'Lumen-Research-Note-01-2026-UBS-Costantino.pdf' },
+  en: { path: 'pdf/constantine.pdf', name: 'Lumen-Research-Note-01-2026-UBS-Constantine.pdf' }
+};
+async function dlPdf(lang) {
+  const d = PDF_FILES[lang];
+  const downloads = window.claude ? await window.claude.use('downloads') : null;
+  if (!downloads) return;
+  const resp = await fetch(d.path);
+  const bytes = new Uint8Array(await resp.arrayBuffer());
+  await downloads.save({ filename: d.name, data: bytes });
+}
+</script>
+</body></html>
