@@ -274,7 +274,13 @@ const PDF_FILES = {
 async function dlPdf(lang) {
   const d = PDF_FILES[lang];
   const downloads = window.claude ? await window.claude.use('downloads') : null;
-  if (!downloads) return;
+  if (!downloads) {
+    // Sito pubblico (GitHub Pages): download diretto del file
+    const a = document.createElement('a');
+    a.href = d.path; a.download = d.name;
+    document.body.appendChild(a); a.click(); a.remove();
+    return;
+  }
   const resp = await fetch(d.path);
   const bytes = new Uint8Array(await resp.arrayBuffer());
   await downloads.save({ filename: d.name, data: bytes });
